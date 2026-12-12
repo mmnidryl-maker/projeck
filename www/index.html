@@ -19,7 +19,33 @@
   <link rel="stylesheet" href="./css/backup.css" />
 </head>
 <body>
-  <div class="app-shell">
+  <!-- LOGIN SCREEN -->
+  <section id="loginScreen" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#E9DDCC;">
+    <div class="panel-card" style="width:100%;max-width:400px;padding:28px;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+        <div class="brand-logo" aria-hidden="true">AK</div>
+        <div>
+          <h1 style="font-size:1.35rem;margin:0;line-height:1.2;">AkademikKu</h1>
+          <span style="font-size:0.85rem;opacity:0.75;">Masuk untuk mengelola jadwal &amp; tugas</span>
+        </div>
+      </div>
+
+      <form id="formLogin" class="modal-form" style="padding:0;">
+        <div class="form-group">
+          <label for="loginUsername">Username</label>
+          <input type="text" id="loginUsername" class="form-control" autocomplete="username" required placeholder="Masukkan username" />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" class="form-control" autocomplete="current-password" required placeholder="Masukkan password" />
+        </div>
+        <p id="loginErrorMsg" style="color:#b91c1c;font-size:0.85rem;font-weight:600;margin:4px 0 0;" hidden></p>
+        <button type="submit" id="btnLoginSubmit" class="btn btn-orange w-full" style="margin-top:14px;">Masuk ke Dashboard</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="app-shell" id="appShell" hidden>
     <!-- Sidebar (Desktop) & Top/Bottom Nav (Mobile) -->
     <aside class="sidebar">
       <div class="brand-box">
@@ -57,15 +83,15 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
           <span>Notulensi</span>
         </button>
-        <button class="nav-item" data-view="settings">
+        <button class="nav-item" data-view="settings" id="desktopNavSettings">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span>Backup &amp; Alarm</span>
         </button>
       </nav>
 
       <div class="sidebar-footer">
-        <button class="btn btn-outline-brown btn-sm w-full" id="btnQuickTestNotif">
-          Uji Pengingat H-45
+        <button class="btn btn-outline-brown btn-sm w-full" id="btnDesktopLogout">
+          Keluar Akun
         </button>
       </div>
     </aside>
@@ -81,7 +107,7 @@
             <small id="mobileDateLabel">Hari Ini</small>
           </div>
         </div>
-        <button class="btn btn-orange btn-sm" id="btnMobileTestNotif">Tes Alarm</button>
+        <button class="btn btn-outline-brown btn-sm" id="btnMobileLogout">Keluar</button>
       </header>
 
       <!-- VIEW 1: DASHBOARD -->
@@ -97,7 +123,7 @@
           </div>
         </div>
 
-        <!-- Hero Next-Class Card (Orange Dominant Block ~30-40% Accent) -->
+        <!-- Hero Next-Class Card -->
         <div class="hero-spotlight" id="heroNextClass">
           <div class="hero-left">
             <span class="badge badge-brown" id="heroClassTag">KELAS BERIKUTNYA</span>
@@ -114,7 +140,7 @@
 
         <!-- KPI Stats Grid -->
         <div class="stats-grid">
-          <div class="stat-card">
+          <div class="stat-card" data-goto="tasks" data-task-filter="pending" role="button" tabindex="0" style="cursor: pointer;">
             <span class="stat-label">Tugas Belum Selesai</span>
             <div class="stat-row">
               <strong class="stat-number" id="statPendingTasks">0</strong>
@@ -123,7 +149,7 @@
             <p class="stat-foot">Pengingat aktif H-24j &amp; H-2j</p>
           </div>
 
-          <div class="stat-card stat-orange-tint">
+          <div class="stat-card stat-orange-tint" data-goto="tasks" data-task-filter="completed" role="button" tabindex="0" style="cursor: pointer;">
             <span class="stat-label">Tugas Selesai</span>
             <div class="stat-row">
               <strong class="stat-number" id="statCompletedTasks">0</strong>
@@ -134,7 +160,7 @@
             </div>
           </div>
 
-          <div class="stat-card">
+          <div class="stat-card" data-goto="schedule" role="button" tabindex="0" style="cursor: pointer;">
             <span class="stat-label">Kuliah Hari Ini</span>
             <div class="stat-row">
               <strong class="stat-number" id="statTodayClasses">0</strong>
@@ -143,19 +169,18 @@
             <p class="stat-foot">Alarm otomatis H-45 menit</p>
           </div>
 
-          <div class="stat-card">
+          <div class="stat-card" data-goto="notes" role="button" tabindex="0" style="cursor: pointer;">
             <span class="stat-label">Total Notulensi</span>
             <div class="stat-row">
               <strong class="stat-number" id="statTotalNotes">0</strong>
               <span class="badge badge-brown">Catatan Kuliah</span>
             </div>
-            <p class="stat-foot">Tersimpan lokal di IndexedDB</p>
+            <p class="stat-foot">Catatan &amp; rangkuman kuliah</p>
           </div>
         </div>
 
         <!-- Two Column Dashboard Content -->
         <div class="dash-columns">
-          <!-- Today's Schedule -->
           <div class="panel-card">
             <div class="panel-head">
               <div>
@@ -167,7 +192,6 @@
             <div class="card-list" id="dashTodayScheduleList"></div>
           </div>
 
-          <!-- Upcoming Pending Tasks -->
           <div class="panel-card">
             <div class="panel-head">
               <div>
@@ -193,7 +217,6 @@
           </div>
         </div>
 
-        <!-- Day Selector Tabs -->
         <div class="day-tabs" id="scheduleDayTabs">
           <button class="day-tab" data-day="1">Senin</button>
           <button class="day-tab" data-day="2">Selasa</button>
@@ -214,7 +237,6 @@
           <div class="card-list" id="scheduleListContainer"></div>
         </div>
 
-        <!-- Active Temporary Overrides List -->
         <div class="panel-card mt-20">
           <div class="panel-head">
             <div>
@@ -284,7 +306,7 @@
         <div class="section-header">
           <div>
             <h2>Backup Data, Migrasi APK &amp; Notifikasi</h2>
-            <p class="subtitle">Data tersimpan 100% offline di perangkatmu. Gunakan Export/Import JSON untuk pindah ke HP.</p>
+            <p class="subtitle">Kelola cadangan JSON, sinkronisasi data, dan pengaturan pengingat sistem.</p>
           </div>
         </div>
 
@@ -292,7 +314,7 @@
           <div class="panel-card">
             <h3>Transfer &amp; Cadangan Data (JSON)</h3>
             <p class="muted-text mt-8">
-              Saat aplikasi sudah di-compile menjadi APK dan diinstal di HP Android, klik <strong>Export JSON</strong> di laptop lalu <strong>Import JSON</strong> di HP untuk memindahkan seluruh jadwal, tugas, dan notulensi.
+              Gunakan <strong>Export JSON</strong> untuk mencadangkan jadwal, tugas, dan notulensi, atau <strong>Import JSON</strong> untuk memulihkan data dari cadangan lokal.
             </p>
             <div class="btn-group-stack mt-16">
               <button class="btn btn-orange" id="btnExportJson">Export Semua Data (.JSON)</button>
@@ -306,7 +328,7 @@
 
             <h3>Data Contoh &amp; Reset</h3>
             <p class="muted-text mt-8">
-              Ingin langsung mencoba tampilan dashboard, perubahan jadwal sementara, dan notulensi? Muat data contoh di bawah ini.
+              Muat data contoh untuk simulasi dashboard atau bersihkan seluruh data tersimpan.
             </p>
             <div class="btn-group-row mt-12">
               <button class="btn btn-outline-brown" id="btnLoadSeedData">Muat Data Contoh</button>
@@ -317,7 +339,7 @@
           <div class="panel-card">
             <h3>Pengaturan Pengingat Otomatis</h3>
             <p class="muted-text mt-8">
-              Sistem memeriksa jadwal setiap 20 detik di laptop dan menjadwalkan alarm sistem Android via <strong>Capacitor Local Notifications</strong> saat berjalan sebagai APK.
+              Sistem memeriksa jadwal setiap 20 detik di browser dan menjadwalkan alarm sistem Android via <strong>Capacitor Local Notifications</strong> saat berjalan sebagai APK.
             </p>
 
             <div class="info-box mt-16">
@@ -366,14 +388,14 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
         <span>Notulen</span>
       </button>
-      <button class="m-nav-item" data-view="settings">
+      <button class="m-nav-item" data-view="settings" id="mobileNavSettings">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         <span>Data</span>
       </button>
     </nav>
   </div>
 
-  <!-- MODAL 1: TAMBAH / EDIT JADWAL MATKUL (MENDUKUNG SEKALI INI VS PERMANEN) -->
+  <!-- MODAL 1: TAMBAH / EDIT JADWAL MATKUL -->
   <div class="modal-backdrop" id="modalSchedule" hidden>
     <div class="modal-box">
       <div class="modal-head">
@@ -383,7 +405,6 @@
       <form id="formSchedule" class="modal-form">
         <input type="hidden" id="schId" />
 
-        <!-- Scope Selector shown ONLY when editing existing schedule -->
         <div class="scope-selector-box" id="schScopeBox" hidden>
           <label class="field-label">Jenis Perubahan Jadwal:</label>
           <div class="radio-card-group">
@@ -404,7 +425,6 @@
           </div>
         </div>
 
-        <!-- Temporary override extra fields -->
         <div class="temp-override-fields" id="schTempFields" hidden>
           <div class="form-row-2">
             <div class="form-group">

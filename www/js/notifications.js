@@ -133,7 +133,9 @@ export async function triggerImmediateAlert(title, body, urgent = true) {
             id: Math.floor(Date.now() % 1000000),
             title,
             body,
-            schedule: { at: new Date(Date.now() + 1200) }
+            schedule: { at: new Date(Date.now() + 1200) },
+            ongoing: false,
+            autoCancel: true
           }
         ]
       });
