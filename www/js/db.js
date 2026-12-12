@@ -1,0 +1,91 @@
+// MongoDB REST API Storage Adapter untuk AkademikKu
+const API_BASE = 'http://192.168.0.3:5000/api';
+const NOTIF_LOG_KEY = 'akademikku_notified_logs';
+
+function getLocalNotifLogs() {
+  try {
+    return JSON.parse(localStorage.getItem(NOTIF_LOG_KEY) || '{}');
+  } catch {
+    return {};
+  }
+}
+
+export async function getAll(storeName) {
+  if (storeName === 'notified_logs') {
+    return Object.values(getLocalNotifLogs());
+  }
+  const res = await fetch(`${API_BASE}/${storeName}`);
+  if (!res.ok) throw new Error(`Gagal memuat ${storeName}`);
+  return res.json();
+}
+
+export async function getByKey(storeName, key) {
+  if (storeName === 'notified_logs') {
+    const logs = getLocalNotifLogs();
+    return logs[key] || null;
+  }
+  const all = await getAll(storeName);
+  return all.find((item) => item.id === key) || null;
+}
+
+export async function putItem(storeName, item) {
+  if (storeName === 'notified_logs') {
+    const logs = getLocalNotifLogs();
+    logs[item.key] = item;
+    localStorage.setItem(NOTIF_LOG_KEY, JSON.stringify(logs));
+    return item;
+  }
+  const res = await fetch(`${API_BASE}/${storeName}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(item)
+  });
+  if (!res.ok) throw new Error(`Gagal menyimpan ke ${storeName}`);
+  return res.json();
+}
+
+export async function deleteItem(storeName, key) {
+  if (storeName === 'notified_logs') {
+    const logs = getLocalNotifLogs();
+    delete logs[key];
+    localStorage.setItem(NOTIF_LOG_KEY, JSON.stringify(logs));
+    return true;
+  }
+  const res = await fetch(`${API_BASE}/${storeName}/${encodeURIComponent(key)}`, {
+    method: 'DELETE'
+  });
+  if (!res.ok) throw new Error(`Gagal menghapus item dari ${storeName}`);
+  return true;
+}
+
+export async function clearAllUserData() {
+  localStorage.removeItem(NOTIF_LOG_KEY);
+  await fetch(`${API_BASE}/reset/all`, { method: 'DELETE' });
+}
+
+export async function exportDatabaseJSON() {
+  const [schedules, overrides, tasks, notes] = await Promise.all([
+    getAll('schedules'),
+    getAll('overrides'),
+    getAll('tasks'),
+    getAll('notes')
+  ]);
+  return {
+    app: 'AkademikKu',
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    data: { schedules, overrides, tasks, notes }
+  };
+}
+
+export async function importDatabaseJSON(payload) {
+  if (!payload?.data) throw new Error('Format file JSON tidak valid.');
+  const res = await fetch(`${API_BASE}/import/bulk`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload.data)
+  });
+  if (!res.ok) throw new Error('Gagal mengimpor data ke MongoDB.');
+  localStorage.removeItem(NOTIF_LOG_KEY);
+  return res.json();
+}

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#E9DDCC" />
+  <title>AkademikKu — Personal Academic Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logo-ak.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/dashboard.css" />
+  <link rel="stylesheet" href="./css/schedule.css" />
+  <link rel="stylesheet" href="./css/tasks.css" />
+  <link rel="stylesheet" href="./css/notes.css" />
+  <link rel="stylesheet" href="./css/backup.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar (Desktop) & Top/Bottom Nav (Mobile) -->
+    <aside class="sidebar">
+      <div class="brand-box">
+        <div class="brand-logo" aria-hidden="true">AK</div>
+        <div class="brand-text">
+          <h1>AkademikKu</h1>
+          <span>Personal Academic Hub</span>
+        </div>
+      </div>
+
+      <div class="live-clock-card">
+        <div class="clock-time" id="liveClock">00:00:00</div>
+        <div class="clock-date" id="liveDate">Memuat tanggal...</div>
+        <div class="notif-pill" id="notifStatusBadge">
+          <span class="dot"></span>
+          <span id="notifStatusText">Notifikasi Aktif</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Navigasi Utama">
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="schedule">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Jadwal Matkul</span>
+        </button>
+        <button class="nav-item" data-view="tasks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Pelacak Tugas</span>
+          <span class="nav-badge" id="navPendingBadge">0</span>
+        </button>
+        <button class="nav-item" data-view="notes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Notulensi</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Backup &amp; Alarm</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-outline-brown btn-sm w-full" id="btnQuickTestNotif">
+          Uji Pengingat H-45
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <!-- Mobile Header -->
+      <header class="mobile-header">
+        <div class="mobile-brand">
+          <div class="brand-logo sm">AK</div>
+          <div>
+            <strong>AkademikKu</strong>
+            <small id="mobileDateLabel">Hari Ini</small>
+          </div>
+        </div>
+        <button class="btn btn-orange btn-sm" id="btnMobileTestNotif">Tes Alarm</button>
+      </header>
+
+      <!-- VIEW 1: DASHBOARD -->
+      <section class="view-section active" id="view-dashboard">
+        <div class="section-header">
+          <div>
+            <h2>Ringkasan Akademik</h2>
+            <p class="subtitle">Pantau jadwal kuliah hari ini, status tugas, dan pengingat otomatis.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-orange" id="btnDashAddTask">+ Tugas Baru</button>
+            <button class="btn btn-outline-brown" id="btnDashAddNote">+ Notulensi</button>
+          </div>
+        </div>
+
+        <!-- Hero Next-Class Card (Orange Dominant Block ~30-40% Accent) -->
+        <div class="hero-spotlight" id="heroNextClass">
+          <div class="hero-left">
+            <span class="badge badge-brown" id="heroClassTag">KELAS BERIKUTNYA</span>
+            <h3 id="heroClassName">Belum ada jadwal kuliah tersisa hari ini</h3>
+            <p id="heroClassMeta">Tambahkan jadwal mata kuliah di menu Jadwal Matkul atau muat data contoh.</p>
+          </div>
+          <div class="hero-right">
+            <div class="countdown-box">
+              <span class="countdown-label" id="heroCountdownLabel">STATUS</span>
+              <strong class="countdown-value" id="heroCountdownValue">Santai</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI Stats Grid -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Tugas Belum Selesai</span>
+            <div class="stat-row">
+              <strong class="stat-number" id="statPendingTasks">0</strong>
+              <span class="badge badge-red" id="statUrgentBadge">0 Mendesak</span>
+            </div>
+            <p class="stat-foot">Pengingat aktif H-24j &amp; H-2j</p>
+          </div>
+
+          <div class="stat-card stat-orange-tint">
+            <span class="stat-label">Tugas Selesai</span>
+            <div class="stat-row">
+              <strong class="stat-number" id="statCompletedTasks">0</strong>
+              <span class="stat-pct" id="statCompletionPct">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="statProgressFill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <span class="stat-label">Kuliah Hari Ini</span>
+            <div class="stat-row">
+              <strong class="stat-number" id="statTodayClasses">0</strong>
+              <span class="badge badge-orange" id="statOverrideCount">0 Perubahan</span>
+            </div>
+            <p class="stat-foot">Alarm otomatis H-45 menit</p>
+          </div>
+
+          <div class="stat-card">
+            <span class="stat-label">Total Notulensi</span>
+            <div class="stat-row">
+              <strong class="stat-number" id="statTotalNotes">0</strong>
+              <span class="badge badge-brown">Catatan Kuliah</span>
+            </div>
+            <p class="stat-foot">Tersimpan lokal di IndexedDB</p>
+          </div>
+        </div>
+
+        <!-- Two Column Dashboard Content -->
+        <div class="dash-columns">
+          <!-- Today's Schedule -->
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>Jadwal Kuliah Hari Ini</h3>
+                <small id="todayScheduleSubtitle">Daftar sesi beserta ruang &amp; waktu</small>
+              </div>
+              <button class="btn btn-sm btn-outline-brown" data-goto="schedule">Kelola Jadwal</button>
+            </div>
+            <div class="card-list" id="dashTodayScheduleList"></div>
+          </div>
+
+          <!-- Upcoming Pending Tasks -->
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>Tugas Prioritas &amp; Mendekati Deadline</h3>
+                <small>Centang langsung saat tugas selesai dikerjakan</small>
+              </div>
+              <button class="btn btn-sm btn-outline-brown" data-goto="tasks">Semua Tugas</button>
+            </div>
+            <div class="card-list" id="dashPendingTaskList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: JADWAL MATKUL -->
+      <section class="view-section" id="view-schedule">
+        <div class="section-header">
+          <div>
+            <h2>Jadwal Mata Kuliah</h2>
+            <p class="subtitle">Atur jadwal rutin mingguan atau ubah mendadak (sekali ini saja / permanen).</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-orange" id="btnOpenAddSchedule">+ Tambah Jadwal Matkul</button>
+          </div>
+        </div>
+
+        <!-- Day Selector Tabs -->
+        <div class="day-tabs" id="scheduleDayTabs">
+          <button class="day-tab" data-day="1">Senin</button>
+          <button class="day-tab" data-day="2">Selasa</button>
+          <button class="day-tab" data-day="3">Rabu</button>
+          <button class="day-tab" data-day="4">Kamis</button>
+          <button class="day-tab" data-day="5">Jumat</button>
+          <button class="day-tab" data-day="6">Sabtu</button>
+          <button class="day-tab" data-day="0">Minggu</button>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h3 id="selectedDayHeading">Jadwal Hari Senin</h3>
+              <small id="selectedDayDateHint">Menampilkan jadwal rutin dan penyesuaian minggu ini</small>
+            </div>
+          </div>
+          <div class="card-list" id="scheduleListContainer"></div>
+        </div>
+
+        <!-- Active Temporary Overrides List -->
+        <div class="panel-card mt-20">
+          <div class="panel-head">
+            <div>
+              <h3>Daftar Perubahan Jadwal Sementara Aktif</h3>
+              <small>Perubahan ini otomatis selesai setelah tanggal pengganti terlewati</small>
+            </div>
+          </div>
+          <div class="card-list" id="activeOverridesList"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: PELACAK TUGAS -->
+      <section class="view-section" id="view-tasks">
+        <div class="section-header">
+          <div>
+            <h2>Pelacak Tugas Kuliah</h2>
+            <p class="subtitle">Kelola tugas yang belum maupun sudah selesai dengan pengingat deadline otomatis.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-orange" id="btnOpenAddTask">+ Tambah Tugas</button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-pills" id="taskStatusFilters">
+            <button class="filter-pill active" data-filter="all">Semua</button>
+            <button class="filter-pill" data-filter="pending">Belum Selesai</button>
+            <button class="filter-pill" data-filter="completed">Sudah Selesai</button>
+          </div>
+          <div class="filter-inputs">
+            <select id="taskCourseFilter" class="form-control">
+              <option value="ALL">Semua Mata Kuliah</option>
+            </select>
+            <input type="search" id="taskSearchInput" class="form-control" placeholder="Cari judul tugas..." />
+          </div>
+        </div>
+
+        <div class="card-list" id="tasksFullList"></div>
+      </section>
+
+      <!-- VIEW 4: NOTULENSI HARIAN -->
+      <section class="view-section" id="view-notes">
+        <div class="section-header">
+          <div>
+            <h2>Notulensi Harian per Matkul</h2>
+            <p class="subtitle">Catat ringkasan materi, poin penting dosen, dan arahan praktik tiap pertemuan.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-orange" id="btnOpenAddNote">+ Tulis Notulensi</button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-inputs w-full">
+            <select id="noteCourseFilter" class="form-control">
+              <option value="ALL">Semua Mata Kuliah</option>
+            </select>
+            <input type="search" id="noteSearchInput" class="form-control" placeholder="Cari topik atau isi notulensi..." />
+          </div>
+        </div>
+
+        <div class="notes-grid" id="notesGridContainer"></div>
+      </section>
+
+      <!-- VIEW 5: BACKUP, MIGRASI & ALARM -->
+      <section class="view-section" id="view-settings">
+        <div class="section-header">
+          <div>
+            <h2>Backup Data, Migrasi APK &amp; Notifikasi</h2>
+            <p class="subtitle">Data tersimpan 100% offline di perangkatmu. Gunakan Export/Import JSON untuk pindah ke HP.</p>
+          </div>
+        </div>
+
+        <div class="dash-columns">
+          <div class="panel-card">
+            <h3>Transfer &amp; Cadangan Data (JSON)</h3>
+            <p class="muted-text mt-8">
+              Saat aplikasi sudah di-compile menjadi APK dan diinstal di HP Android, klik <strong>Export JSON</strong> di laptop lalu <strong>Import JSON</strong> di HP untuk memindahkan seluruh jadwal, tugas, dan notulensi.
+            </p>
+            <div class="btn-group-stack mt-16">
+              <button class="btn btn-orange" id="btnExportJson">Export Semua Data (.JSON)</button>
+              <label class="btn btn-outline-brown file-upload-btn">
+                Import Data dari File (.JSON)
+                <input type="file" id="inputImportJson" accept=".json,application/json" hidden />
+              </label>
+            </div>
+
+            <hr class="divider" />
+
+            <h3>Data Contoh &amp; Reset</h3>
+            <p class="muted-text mt-8">
+              Ingin langsung mencoba tampilan dashboard, perubahan jadwal sementara, dan notulensi? Muat data contoh di bawah ini.
+            </p>
+            <div class="btn-group-row mt-12">
+              <button class="btn btn-outline-brown" id="btnLoadSeedData">Muat Data Contoh</button>
+              <button class="btn btn-red" id="btnClearAllData">Hapus Semua Data</button>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>Pengaturan Pengingat Otomatis</h3>
+            <p class="muted-text mt-8">
+              Sistem memeriksa jadwal setiap 20 detik di laptop dan menjadwalkan alarm sistem Android via <strong>Capacitor Local Notifications</strong> saat berjalan sebagai APK.
+            </p>
+
+            <div class="info-box mt-16">
+              <div class="info-row">
+                <span>Lingkungan Aplikasi</span>
+                <strong id="envPlatformLabel">Web Browser (Laptop)</strong>
+              </div>
+              <div class="info-row">
+                <span>Izin Notifikasi Sistem</span>
+                <strong id="envPermissionLabel">Mengecek...</strong>
+              </div>
+              <div class="info-row">
+                <span>Pengingat Kelas</span>
+                <strong>45 Menit Sebelum Mulai</strong>
+              </div>
+              <div class="info-row">
+                <span>Pengingat Tugas</span>
+                <strong>H-24 Jam &amp; H-2 Jam</strong>
+              </div>
+            </div>
+
+            <div class="btn-group-stack mt-16">
+              <button class="btn btn-orange" id="btnRequestNotifPerm">Aktifkan / Minta Izin Notifikasi</button>
+              <button class="btn btn-outline-brown" id="btnSettingsTestNotif">Kirim Notifikasi Uji Coba Sekarang</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Mobile Navigation -->
+    <nav class="mobile-bottom-nav" aria-label="Navigasi Mobile">
+      <button class="m-nav-item active" data-view="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>Beranda</span>
+      </button>
+      <button class="m-nav-item" data-view="schedule">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Jadwal</span>
+      </button>
+      <button class="m-nav-item" data-view="tasks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Tugas</span>
+      </button>
+      <button class="m-nav-item" data-view="notes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span>Notulen</span>
+      </button>
+      <button class="m-nav-item" data-view="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Data</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL 1: TAMBAH / EDIT JADWAL MATKUL (MENDUKUNG SEKALI INI VS PERMANEN) -->
+  <div class="modal-backdrop" id="modalSchedule" hidden>
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalScheduleTitle">Tambah Jadwal Mata Kuliah</h3>
+        <button class="modal-close" data-close-modal="modalSchedule">&times;</button>
+      </div>
+      <form id="formSchedule" class="modal-form">
+        <input type="hidden" id="schId" />
+
+        <!-- Scope Selector shown ONLY when editing existing schedule -->
+        <div class="scope-selector-box" id="schScopeBox" hidden>
+          <label class="field-label">Jenis Perubahan Jadwal:</label>
+          <div class="radio-card-group">
+            <label class="radio-card">
+              <input type="radio" name="schEditScope" value="once" checked />
+              <div>
+                <strong>Sekali Ini Saja (Sementara)</strong>
+                <small>Berlaku khusus pertemuan tertentu, minggu depan kembali normal.</small>
+              </div>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="schEditScope" value="permanent" />
+              <div>
+                <strong>Ubah Permanen</strong>
+                <small>Menimpa jadwal rutin mingguan untuk seterusnya.</small>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Temporary override extra fields -->
+        <div class="temp-override-fields" id="schTempFields" hidden>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="schOriginalDate">Tanggal Kelas Asli yang Diganti</label>
+              <input type="date" id="schOriginalDate" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label for="schTargetDate">Pindah ke Tanggal</label>
+              <input type="date" id="schTargetDate" class="form-control" />
+            </div>
+          </div>
+          <label class="checkbox-inline">
+            <input type="checkbox" id="schIsCanceled" />
+            <span>Kelas diliburkan / ditiadakan pada tanggal ini (tanpa jadwal pengganti)</span>
+          </label>
+          <div class="form-group mt-8">
+            <label for="schOverrideReason">Alasan / Keterangan Perubahan</label>
+            <input type="text" id="schOverrideReason" class="form-control" placeholder="Contoh: Dosen rapat, pindah jam & ruang" />
+          </div>
+        </div>
+
+        <div id="schRegularFields">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="schCourseName">Nama Mata Kuliah *</label>
+              <input type="text" id="schCourseName" class="form-control" required placeholder="Contoh: Pemrograman Web" />
+            </div>
+            <div class="form-group">
+              <label for="schCourseCode">Kode Matkul</label>
+              <input type="text" id="schCourseCode" class="form-control" placeholder="Contoh: TRK-302" />
+            </div>
+          </div>
+
+          <div class="form-row-2" id="schDayRoomRow">
+            <div class="form-group" id="schDayGroup">
+              <label for="schDayOfWeek">Hari *</label>
+              <select id="schDayOfWeek" class="form-control">
+                <option value="1">Senin</option>
+                <option value="2">Selasa</option>
+                <option value="3">Rabu</option>
+                <option value="4">Kamis</option>
+                <option value="5">Jumat</option>
+                <option value="6">Sabtu</option>
+                <option value="0">Minggu</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="schRoom">Ruang / Lab *</label>
+              <input type="text" id="schRoom" class="form-control" required placeholder="Contoh: Lab Jaringan / R.204" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="schStartTime">Jam Mulai *</label>
+              <input type="time" id="schStartTime" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="schEndTime">Jam Selesai *</label>
+              <input type="time" id="schEndTime" class="form-control" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="schLecturer">Nama Dosen</label>
+            <input type="text" id="schLecturer" class="form-control" placeholder="Opsional" />
+          </div>
+        </div>
+
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline-brown" data-close-modal="modalSchedule">Batal</button>
+          <button type="submit" class="btn btn-orange">Simpan Jadwal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: TAMBAH / EDIT TUGAS -->
+  <div class="modal-backdrop" id="modalTask" hidden>
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalTaskTitle">Tambah Tugas Baru</h3>
+        <button class="modal-close" data-close-modal="modalTask">&times;</button>
+      </div>
+      <form id="formTask" class="modal-form">
+        <input type="hidden" id="taskId" />
+        <div class="form-group">
+          <label for="taskTitle">Judul Tugas *</label>
+          <input type="text" id="taskTitle" class="form-control" required placeholder="Contoh: Laporan Praktikum REST API" />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="taskCourse">Mata Kuliah *</label>
+            <input type="text" id="taskCourse" list="courseSuggestions" class="form-control" required placeholder="Pilih atau ketik matkul" />
+            <datalist id="courseSuggestions"></datalist>
+          </div>
+          <div class="form-group">
+            <label for="taskPriority">Prioritas</label>
+            <select id="taskPriority" class="form-control">
+              <option value="normal">Normal</option>
+              <option value="high">Tinggi / Mendesak</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="taskDeadline">Batas Waktu (Deadline) *</label>
+          <input type="datetime-local" id="taskDeadline" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label for="taskDescription">Catatan / Detail Tugas</label>
+          <textarea id="taskDescription" class="form-control" rows="3" placeholder="Ketentuan format file, link pengumpulan, atau rincian..."></textarea>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline-brown" data-close-modal="modalTask">Batal</button>
+          <button type="submit" class="btn btn-orange">Simpan Tugas</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: TAMBAH / EDIT NOTULENSI HARIAN -->
+  <div class="modal-backdrop" id="modalNote" hidden>
+    <div class="modal-box modal-lg">
+      <div class="modal-head">
+        <h3 id="modalNoteTitle">Tulis Notulensi Kuliah</h3>
+        <button class="modal-close" data-close-modal="modalNote">&times;</button>
+      </div>
+      <form id="formNote" class="modal-form">
+        <input type="hidden" id="noteId" />
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="noteCourse">Mata Kuliah *</label>
+            <input type="text" id="noteCourse" list="courseSuggestions" class="form-control" required placeholder="Pilih atau ketik matkul" />
+          </div>
+          <div class="form-group">
+            <label for="noteDate">Tanggal Pertemuan *</label>
+            <input type="date" id="noteDate" class="form-control" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="noteTopic">Topik / Pertemuan Ke- *</label>
+          <input type="text" id="noteTopic" class="form-control" required placeholder="Contoh: Pertemuan 8 - Autentikasi JWT & Middleware" />
+        </div>
+        <div class="form-group">
+          <label for="noteContent">Isi Notulensi Harian *</label>
+          <textarea id="noteContent" class="form-control" rows="6" required placeholder="Tulis poin materi, rumus, perintah CLI, atau penjelasan dosen hari ini..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="noteTakeaways">Poin Penting / Tindak Lanjut (Opsional)</label>
+          <input type="text" id="noteTakeaways" class="form-control" placeholder="Contoh: Minggu depan kuis bab 4, bawa laptop terinstal Docker" />
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline-brown" data-close-modal="modalNote">Batal</button>
+          <button type="submit" class="btn btn-orange">Simpan Notulensi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast / In-App Alert Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

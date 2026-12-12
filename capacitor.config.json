@@ -1,0 +1,13 @@
+{
+  "appId": "com.akademikku.dashboard",
+  "appName": "AkademikKu",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_icon_config_sample",
+      "iconColor": "#FF9B19",
+      "sound": "beep.wav"
+    }
+  }
+}

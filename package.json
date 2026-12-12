@@ -1,0 +1,19 @@
+{
+  "name": "akademik-ku-dashboard",
+  "version": "1.0.0",
+  "description": "Personal Academic Dashboard - Local-First Web & Capacitor Android APK",
+  "main": "www/index.html",
+  "scripts": {
+    "start": "npx serve www -l 3000",
+    "cap:sync": "npx cap sync android",
+    "cap:android": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/local-notifications": "^6.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}

@@ -1,0 +1,48 @@
+.day-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px; }
+.day-tab {
+  padding: 9px 16px; border-radius: var(--radius-sm);
+  border: 2px solid var(--brown-dark); background-color: var(--cream-card);
+  color: var(--brown-dark); font-family: inherit; font-weight: 700;
+  font-size: 0.86rem; cursor: pointer; white-space: nowrap;
+}
+.day-tab.active { background-color: var(--orange-main); box-shadow: 0 3px 0 var(--brown-dark); }
+
+.schedule-item {
+  background-color: var(--cream-base); border: 1.5px solid var(--brown-dark);
+  border-radius: var(--radius-md); padding: 14px 16px;
+  display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+}
+.schedule-item.is-override { border-left: 6px solid var(--red-accent); background-color: #EFE0D1; }
+
+.schedule-time-pill {
+  background-color: var(--orange-main); border: 1.5px solid var(--brown-dark);
+  border-radius: var(--radius-sm); padding: 8px 12px; font-weight: 800;
+  font-size: 0.86rem; text-align: center; min-width: 112px; font-variant-numeric: tabular-nums;
+}
+.schedule-info { flex: 1; min-width: 190px; }
+.schedule-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.schedule-title-row h4 { font-size: 1rem; font-weight: 800; }
+.schedule-meta { font-size: 0.83rem; color: var(--brown-mid); margin-top: 4px; font-weight: 600; }
+.override-reason-note { margin-top: 6px; font-size: 0.79rem; font-weight: 700; color: var(--red-accent); }
+
+.scope-selector-box {
+  background-color: var(--orange-soft); border: 1.5px solid var(--brown-dark);
+  border-radius: var(--radius-md); padding: 12px;
+}
+.radio-card-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+.radio-card {
+  display: flex; align-items: flex-start; gap: 8px; background-color: var(--cream-card);
+  border: 1.5px solid var(--brown-dark); border-radius: var(--radius-sm); padding: 10px; cursor: pointer;
+}
+.radio-card strong { display: block; font-size: 0.83rem; }
+.radio-card small { display: block; font-size: 0.74rem; color: var(--brown-mid); margin-top: 2px; }
+
+.temp-override-fields {
+  background-color: var(--red-soft); border: 1.5px solid var(--red-accent);
+  border-radius: var(--radius-md); padding: 12px;
+}
+.checkbox-inline { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 700; margin-top: 10px; cursor: pointer; }
+
+@media (max-width: 767px) {
+  .radio-card-group { grid-template-columns: 1fr; }
+}

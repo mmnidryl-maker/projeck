@@ -1,0 +1,54 @@
+.hero-spotlight {
+  background-color: var(--orange-main);
+  border: 2px solid var(--brown-dark);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 5px 0 var(--brown-dark);
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.hero-spotlight.urgent-h45 { background-color: var(--red-accent); color: var(--cream-card); }
+.hero-spotlight.urgent-h45 .countdown-box { background-color: var(--cream-card); color: var(--brown-dark); }
+.hero-left h3 { font-size: 1.35rem; font-weight: 800; margin: 8px 0 4px; }
+.hero-left p { font-size: 0.92rem; font-weight: 600; opacity: 0.92; }
+
+.countdown-box {
+  background-color: var(--cream-card);
+  border: 2px solid var(--brown-dark);
+  border-radius: var(--radius-md);
+  padding: 12px 18px;
+  text-align: center;
+  min-width: 150px;
+}
+.countdown-label { display: block; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.05em; color: var(--brown-muted); }
+.countdown-value { display: block; font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 2px; }
+
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 22px; }
+.stat-card {
+  background-color: var(--cream-card); border: 2px solid var(--brown-dark);
+  border-radius: var(--radius-md); padding: 16px 18px; box-shadow: var(--shadow-card);
+}
+.stat-card.stat-orange-tint { background-color: #F7D7A8; }
+.stat-label { font-size: 0.82rem; font-weight: 700; color: var(--brown-mid); }
+.stat-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0; }
+.stat-number { font-size: 1.85rem; font-weight: 800; line-height: 1; }
+.stat-pct { font-size: 1rem; font-weight: 800; }
+.stat-foot { font-size: 0.76rem; color: var(--brown-muted); font-weight: 600; }
+
+.progress-track {
+  height: 10px; background-color: var(--cream-base); border: 1.5px solid var(--brown-dark);
+  border-radius: 999px; overflow: hidden; margin-top: 8px;
+}
+.progress-fill { height: 100%; background-color: var(--orange-main); transition: width 0.3s ease; }
+
+.dash-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+@media (max-width: 960px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .dash-columns { grid-template-columns: 1fr; }
+}

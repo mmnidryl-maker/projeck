@@ -1,0 +1,63 @@
+#view-notes .filter-inputs {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 12px;
+  width: 100%;
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.note-card {
+  background-color: var(--cream-card);
+  border: 2px solid var(--brown-dark);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-card);
+}
+
+.note-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.note-card h4 {
+  font-size: 1.04rem;
+  font-weight: 800;
+}
+
+.note-preview {
+  font-size: 0.87rem;
+  color: var(--brown-mid);
+  white-space: pre-line;
+  line-height: 1.55;
+  background-color: var(--cream-base);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--brown-border);
+  max-height: 165px;
+  overflow-y: auto;
+}
+
+.note-takeaway {
+  font-size: 0.8rem;
+  font-weight: 700;
+  background-color: var(--orange-soft);
+  border-left: 4px solid var(--orange-main);
+  padding: 6px 10px;
+  border-radius: 4px;
+}
+
+@media (max-width: 640px) {
+  #view-notes .filter-inputs {
+    grid-template-columns: 1fr;
+  }
+}

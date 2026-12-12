@@ -1,0 +1,9 @@
+{
+  "name": "AkademikKu \u2014 Personal Academic Dashboard",
+  "short_name": "AkademikKu",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#E9DDCC",
+  "theme_color": "#FF9B19",
+  "icons": []
+}

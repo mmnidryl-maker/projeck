@@ -1,0 +1,28 @@
+.filter-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; margin-bottom: 18px; flex-wrap: wrap;
+}
+.filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.filter-pill {
+  padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--brown-dark);
+  background-color: var(--cream-card); color: var(--brown-dark);
+  font-family: inherit; font-size: 0.83rem; font-weight: 700; cursor: pointer;
+}
+.filter-pill.active { background-color: var(--orange-main); }
+.filter-inputs { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.task-item {
+  background-color: var(--cream-card); border: 1.5px solid var(--brown-dark);
+  border-radius: var(--radius-md); padding: 14px 16px;
+  display: flex; align-items: flex-start; gap: 12px;
+}
+.panel-card .task-item { background-color: var(--cream-base); }
+.task-item.completed { opacity: 0.72; background-color: var(--cream-inset); }
+.task-item.completed .task-title { text-decoration: line-through; }
+
+.task-checkbox { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--orange-main); cursor: pointer; flex-shrink: 0; }
+.task-body { flex: 1; }
+.task-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.task-title { font-size: 0.98rem; font-weight: 800; }
+.task-desc { font-size: 0.84rem; color: var(--brown-mid); margin-top: 4px; }
+.task-foot { display: flex; align-items: center; gap: 10px; margin-top: 8px; flex-wrap: wrap; font-size: 0.79rem; font-weight: 700; }

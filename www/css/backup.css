@@ -1,0 +1,13 @@
+.info-box {
+  background-color: var(--cream-base); border: 1.5px solid var(--brown-dark);
+  border-radius: var(--radius-md); padding: 14px; display: flex; flex-direction: column; gap: 10px;
+}
+.info-row {
+  display: flex; justify-content: space-between; font-size: 0.86rem;
+  border-bottom: 1px dashed var(--brown-border); padding-bottom: 6px;
+}
+.info-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+.btn-group-stack { display: flex; flex-direction: column; gap: 10px; }
+.btn-group-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.divider { border: none; border-top: 1.5px solid var(--brown-border); margin: 18px 0; }
