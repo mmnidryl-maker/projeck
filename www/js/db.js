@@ -1,5 +1,5 @@
 // MongoDB REST API Storage Adapter untuk AkademikKu
-const API_BASE = 'http://192.168.0.3:5000/api';
+const API_BASE = 'https://akademikku-api.vercel.app/api';
 const NOTIF_LOG_KEY = 'akademikku_notified_logs';
 
 function getLocalNotifLogs() {
